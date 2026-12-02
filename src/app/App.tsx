@@ -32,7 +32,7 @@ function Screens() {
   if (pathname === '/welcome' || (!onboarded && pathname === '/customer')) return <Welcome />
   return <Routes>
     <Route element={<AppLayout />}>
-      <Route index element={<Navigate to="/customer" replace />} />
+      <Route index element={<Navigate to="/restaurant" replace />} />
       <Route path="customer" element={<Discovery home />} />
       <Route path="restaurant" element={<RestaurantWorkspace />} />
       <Route path="courier" element={<CourierWorkspace />} />
@@ -48,7 +48,7 @@ function Screens() {
       <Route path="profile" element={<Profile />} />
       <Route path="preview/:role" element={<RolePreview />} />
     </Route>
-    <Route path="*" element={<Navigate to="/customer" replace />} />
+    <Route path="*" element={<Navigate to="/restaurant" replace />} />
   </Routes>
 }
 export function App() {
