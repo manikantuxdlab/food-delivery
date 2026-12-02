@@ -30,7 +30,7 @@ function ItemForm({ item, restaurant, onClose }: { item: MenuItem; restaurant: R
 export function Restaurant() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { cart, favorites, toggleFavorite } = useDelivery()
+  const { cart, favorites, toggleFavorite, customDishes, unavailableDishes } = useDelivery()
   const [optionsOpen, setOptionsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
@@ -38,8 +38,9 @@ export function Restaurant() {
   const restaurant = restaurants.find(value => value.id === id)
   if (!restaurant) return <div className="empty"><h1>Restaurant not found</h1><Button asChild><Link to="/explore">Explore restaurants</Link></Button></div>
   const liked = favorites.includes(restaurant.id)
-  const items = restaurant.items.map((item, index) => ({ item, index }))
-    .filter(({ item }) => item.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const allMenuItems = [...restaurant.items, ...(customDishes[restaurant.id] ?? [])]
+  const items = allMenuItems.map((item, index) => ({ item, index }))
+    .filter(({ item }) => !unavailableDishes.includes(`${restaurant.id}::${item.name}`) && item.name.toLowerCase().includes(query.trim().toLowerCase()))
 
   return <>
     <div className="restaurant-hero restaurant-menu-hero">
@@ -76,8 +77,10 @@ export function Restaurant() {
 export function RestaurantItem() {
   const { id, itemIndex } = useParams()
   const navigate = useNavigate()
+  const { customDishes } = useDelivery()
   const restaurant = restaurants.find(entry => entry.id === id)
-  const item = restaurant?.items[Number(itemIndex)]
+  const allMenuItems = restaurant ? [...restaurant.items, ...(customDishes[restaurant.id] ?? [])] : []
+  const item = allMenuItems[Number(itemIndex)]
   if (!restaurant || !item) return <div className="empty"><h1>Menu item unavailable</h1><Button asChild><Link to="/explore">Explore restaurants</Link></Button></div>
   const menuPath = '/restaurants/' + restaurant.id
   return <>

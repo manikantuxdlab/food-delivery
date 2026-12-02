@@ -49,7 +49,7 @@ export function RestaurantWorkspace() {
   const baseDishes = [
     ...activeStore.items.map(d => ({ ...d, category: 'Mains' })),
     ...extraSampleDishes,
-    ...(customDishes?.[activeStore.id] ?? []).map(d => ({ ...d, category: 'Mains' })),
+    ...(customDishes?.[activeStore.id] ?? []).map(d => ({ ...d, category: d.category ?? 'Mains' })),
   ]
   const menuCategories = ['All', 'Mains', 'Sides', 'Drinks', 'Desserts']
 
@@ -91,7 +91,7 @@ export function RestaurantWorkspace() {
     event.preventDefault()
     const cents = Math.round(Number(dishPrice) * 100)
     if (!dishName.trim() || !cents) return
-    addPartnerDish(restaurantId, { name: dishName.trim(), price: cents })
+    addPartnerDish(restaurantId, { name: dishName.trim(), price: cents, category: newDishCategory })
     setDishName(''); setDishPrice(''); setDishTargetId(null)
   }
 
