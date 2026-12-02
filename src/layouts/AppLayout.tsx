@@ -22,7 +22,7 @@ export function AppLayout() {
   const orderDetail = !!matchPath('/orders/:id', pathname)
   const ordersList = pathname === '/orders'
   const profilePage = pathname === '/profile'
-  const rolePreview = pathname === '/restaurant' || pathname === '/courier' || !!matchPath('/preview/:role', pathname)
+  const rolePreview = pathname === '/restaurant' || pathname === '/courier' || pathname === '/auth' || pathname === '/signin' || pathname === '/signup' || !!matchPath('/preview/:role', pathname)
   const fullBleedHero = restaurantMenu || restaurantItem || orderDetail
   const hideGlobalHeader = fullBleedHero || cartOrCheckout || ordersList || profilePage || rolePreview
   const showHero = home && !params.get('q')

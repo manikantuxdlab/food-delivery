@@ -71,11 +71,10 @@ export function Profile() {
           <span className="profile-row-copy"><strong>Restaurant workspace</strong></span>
           <LuChevronRight className="profile-chevron" aria-hidden="true" />
         </Link>
-        <Link className="profile-row" to="/courier">
+        <div className="profile-row profile-row-disabled" aria-disabled="true">
           <span className="profile-icon" aria-hidden="true"><LuBike /></span>
-          <span className="profile-row-copy"><strong>Courier workspace</strong></span>
-          <LuChevronRight className="profile-chevron" aria-hidden="true" />
-        </Link>
+          <span className="profile-row-copy"><strong>Courier workspace</strong><small>Disabled in demo</small></span>
+        </div>
         <div className="profile-row profile-row-disabled" aria-disabled="true">
           <span className="profile-icon" aria-hidden="true"><LuLayoutGrid /></span>
           <span className="profile-row-copy"><strong>Operations workspace</strong><small>Disabled in demo</small></span>

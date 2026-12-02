@@ -143,6 +143,17 @@ legend{font-weight:750;margin-bottom:8px}
 .radio-row span{margin-left:auto;color:var(--muted)}
 input[type=checkbox],input[type=radio]{accent-color:var(--orange)}
 .error-text{color:#a3220d}
+.auth-screen{padding-top:28px;padding-bottom:32px;display:grid;gap:18px}
+.auth-head{display:grid;justify-items:center;gap:8px;text-align:center}
+.auth-head h1{font-size:clamp(1.65rem,4.5vw,2.1rem)}
+.auth-logo{width:170px;height:auto;object-fit:contain}
+.auth-head p{font-size:.92rem}
+.auth-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:16px}
+.role-seg.auth-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr;padding:3px}
+.role-seg.auth-tabs button{width:100%;padding:5px 10px;font-size:.82rem;text-align:center}
+.auth-label-head{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.auth-error{color:#a3220d;font-size:.85rem;font-weight:600}
+.auth-success{color:var(--orange);font-size:.85rem;font-weight:600}
 .sheet-overlay{position:fixed;inset:0;z-index:30;background:#1a110d88;animation:fade-in var(--normal) both}
 .sheet-content{position:fixed;z-index:31;left:50%;bottom:0;width:min(100%,540px);max-height:90dvh;overflow:auto;transform:translateX(-50%);background:var(--paper);padding:24px 24px max(22px,env(safe-area-inset-bottom));border-radius:23px 23px 0 0;animation:sheet-in var(--normal) both}
 .sheet-close{position:absolute;right:12px;top:10px}

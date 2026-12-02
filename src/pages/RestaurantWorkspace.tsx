@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Sheet } from '@/components/ui/sheet'
 import { media, money, restaurants } from '@/features/catalog/catalog'
 import { useDelivery, type RestaurantOrderStage } from '@/features/cart/store'
+import { supabase } from '@/lib/supabase'
 
 type Tab = 'home' | 'orders' | 'menu' | 'payouts' | 'settings'
 
@@ -350,8 +351,18 @@ export function RestaurantWorkspace() {
               </select>
             </div>
           </div>
-          <Button asChild variant="outline" className="wide"><Link to="/courier">Switch to Courier workspace</Link></Button>
-          <Button asChild className="wide"><Link to="/customer">Back to Customer app</Link></Button>
+          {/* <Button asChild variant="outline" className="wide"><Link to="/courier">Switch to Courier workspace</Link></Button>
+          <Button asChild className="wide"><Link to="/customer">Back to Customer app</Link></Button> */}
+          <Button
+            variant="outline"
+            className="wide"
+            onClick={async () => {
+              if (supabase) await supabase.auth.signOut()
+              navigate('/signin', { replace: true })
+            }}
+          >
+            Sign out
+          </Button>
         </>}
       </motion.div>
 
